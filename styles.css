@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Amiri', 'Arial', sans-serif;
+    background: linear-gradient(135deg, #f4a261 0%, #e76f51 100%);
+    overflow: hidden;
+    direction: rtl;
+    width: 100vw;
+    height: 100vh;
+}
+
+#gameContainer {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#gameCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: crosshair;
+    z-index: 1;
+}
+
+#ui {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.ui-panel {
+    pointer-events: auto;
+    background: rgba(0, 0, 0, 0.85);
+    border: 2px solid #d4af37;
+    border-radius: 10px;
+    padding: 12px;
+    color: white;
+    font-family: 'Amiri', 'Arial', sans-serif;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+    max-width: 250px;
+}
+
+/* Top panels - positioned to not overlap game content */
+.top-panel {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    pointer-events: none;
+}
+
+.top-panel .ui-panel {
+    pointer-events: auto;
+    flex: 0 0 auto;
+}
+
+#scorePanel {
+    order: 2;
+}
+
+#missionPanel {
+    order: 1;
+    max-width: 300px;
+}
+
+/* Side panels - positioned to minimize overlap */
+.side-panels {
+    position: absolute;
+    top: 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.left-panels {
+    left: 10px;
+}
+
+.right-panels {
+    right: 10px;
+}
+
+.side-panels .ui-panel {
+    pointer-events: auto;
+}
+
+/* Bottom panel - positioned to not cover game area */
+.bottom-panel {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.bottom-panel .ui-panel {
+    pointer-events: auto;
+    text-align: center;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.control-btn {
+    background: linear-gradient(135deg, #d4af37, #b8941f);
+    border: none;
+    color: white;
+    padding: 12px 20px;
+    margin: 4px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    min-width: 140px;
+}
+
+.control-btn:hover {
+    background: linear-gradient(135deg, #e6c547, #d4af37);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+.control-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.building-option {
+    padding: 8px;
+    margin: 4px 0;
+    background: rgba(212, 175, 55, 0.2);
+    border: 1px solid #d4af37;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.building-option:hover {
+    background: rgba(212, 175, 55, 0.4);
+    transform: scale(1.02);
+}
+
+.score-item {
+    display: flex;
+    justify-content: space-between;
+    margin: 6px 0;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    font-size: 14px;
+}
+
+.arabic-text {
+    font-family: 'Amiri', 'Tahoma', sans-serif;
+    font-weight: bold;
+}
+
+#miniMapCanvas {
+    border: 1px solid #d4af37;
+    border-radius: 5px;
+    width: 100%;
+    height: auto;
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدينة سعودية تفاعلية - Saudi Interactive City</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas"></canvas>
+        <div id="ui">
+            <!-- Top Center Panels -->
+            <div class="top-panel">
+                <div id="scorePanel" class="ui-panel">
+                    <div class="arabic-text" style="font-size: 20px; margin-bottom: 15px; color: #d4af37;">📊 النقاط</div>
+                    <div class="score-item">
+                        <span>النقاط:</span>
+                        <span id="scoreValue" style="color: #4CAF50; font-weight: bold;">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span>المهام المكتملة:</span>
+                        <span id="missionValue" style="color: #2196F3; font-weight: bold;">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span>المباني المشيدة:</span>
+                        <span id="buildingValue" style="color: #FF9800; font-weight: bold;">0</span>
+                    </div>
+                </div>
+                
+                <div id="missionPanel" class="ui-panel">
+                    <div class="arabic-text" style="font-size: 18px; margin-bottom: 12px; color: #d4af37;">🎯 المهمة الحالية</div>
+                    <div id="missionText" class="arabic-text">ابحث عن مهام التنظيف في المدينة</div>
+                    <div id="missionProgress" style="margin-top: 10px;">
+                        <div style="background: rgba(255,255,255,0.2); height: 8px; border-radius: 4px;">
+                            <div id="progressBar" style="background: #4CAF50; height: 100%; width: 0%; border-radius: 4px; transition: width 0.3s;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Side Panels -->
+            <div class="side-panels left-panels">
+                <div id="buildingPanel" class="ui-panel">
+                    <div class="arabic-text" style="font-size: 18px; margin-bottom: 12px; color: #d4af37;">🏗️ البناء</div>
+                    <div id="buildingOptions" class="arabic-text">
+                        <div class="building-option" onclick="game.selectBuilding('mosque')">
+                            🕌 مسجد - 100 نقطة
+                        </div>
+                        <div class="building-option" onclick="game.selectBuilding('shop')">
+                            🏪 متجر - 75 نقطة
+                        </div>
+                        <div class="building-option" onclick="game.selectBuilding('house')">
+                            🏠 منزل - 50 نقطة
+                        </div>
+                        <div class="building-option" onclick="game.selectBuilding('park')">
+                            🌳 حديقة - 30 نقطة
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="side-panels right-panels">
+                <div id="miniMap" class="ui-panel">
+                    <div class="arabic-text" style="font-size: 16px; margin-bottom: 10px; color: #d4af37;">🗺️ الخريطة المصغرة</div>
+                    <canvas id="miniMapCanvas" width="180" height="120" style="border: 1px solid #d4af37; border-radius: 5px;"></canvas>
+                </div>
+                
+                <div id="statusPanel" class="ui-panel">
+                    <div class="arabic-text" style="font-size: 16px; margin-bottom: 10px; color: #d4af37;">ℹ️ الحالة</div>
+                    <div id="characterStatus" class="arabic-text">الشخصية: <span id="activeChar">الولد</span></div>
+                    <div id="viewStatus" class="arabic-text">العرض: <span id="currentView">علوي</span></div>
+                    <div id="locationStatus" class="arabic-text">الموقع: <span id="currentLocation">وسط المدينة</span></div>
+                </div>
+            </div>
+            
+            <!-- Bottom Center Controls -->
+            <div class="bottom-panel">
+                <div id="controlsPanel" class="ui-panel">
+                    <div class="controls">
+                        <button class="control-btn arabic-text" onclick="game.toggleView()">🔄 تبديل العرض (مسافة)</button>
+                        <button class="control-btn arabic-text" onclick="game.switchCharacter()">👥 تبديل الشخصية (Tab)</button>
+                        <button class="control-btn arabic-text" onclick="game.startCompetition()">🏆 وضع المنافسة</button>
+                        <button class="control-btn arabic-text" onclick="game.showHelp()">❓ المساعدة</button>
+                    </div>
+                    <div class="arabic-text" style="margin-top: 15px; text-align: center; font-size: 14px; color: #ccc;">
+                        الحركة: WASD أو الأسهم | التفاعل: E | الخريطة: M
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load JavaScript files in correct order -->
+    <script src="js/Character.js"></script>
+    <script src="js/MapTile.js"></script>
+    <script src="js/NPC.js"></script>
+    <script src="js/Vehicle.js"></script>
+    <script src="js/Environment.js"></script>
+    <script src="js/GameSystems.js"></script>
+    <script src="js/InteractiveSpot.js"></script>
+    <script src="js/SaudiCityGame.js"></script>
+</body>
+</html>
